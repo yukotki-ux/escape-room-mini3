@@ -1,6 +1,7 @@
 #include "Room.h"
 #include "Player.h"
 #include "Item.h"
+#include "Door.h"
 
 #include <iostream>
 #include <cstdlib>
@@ -69,6 +70,11 @@ void Room::draw() {
 
 void Room::placeItem(Item * i, int x, int y) {
     this->map[y][x] = i->getId();
+}
+
+void Room::placeDoor(Door * i, int x, int y) {
+    this->door = door;
+    this->map[y][x] = '+';
 }
 
 Item Room::takeItem(int x, int y) {

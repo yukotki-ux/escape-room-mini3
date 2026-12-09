@@ -1,9 +1,9 @@
-#include "Item.h"
+
 
 #ifndef ROOM_H
 #define ROOM_H
 
-
+#include "Item.h"
 // The map has a wall of # characters all the way around its edge. More # characters are distributed around the inside of the map, and they act as walls too.
 
 // The @ starts on an open space. After each move, the program draws the whole map again with the @ in its new place.
@@ -15,7 +15,7 @@
 // The Room can draw itself, with the @ at the player's position.
 
 class Player;
-
+class Door;
 
 class Room {
     private:
@@ -27,6 +27,7 @@ class Room {
         int width;
         int height;
         char ** map;
+        Door* door;
 
         // 0x576873ABEF -> [#,#,#,#,#,#,#,#,#,#,#,#] the type of this would be: char *
         // 0x75873ABCDF -> [#, , , ,@, ,#, ,#, , ,#]
@@ -51,6 +52,7 @@ class Room {
         char tileAt(int x, int y);
         bool canMove(int x, int y);
         void placeItem(Item * i, int x, int y);
+        void placeDoor(Door * i, int x, int y);
         Item takeItem(int x, int y);
 };
 
