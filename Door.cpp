@@ -1,6 +1,8 @@
 #include "Door.h"
 #include "Room.h"
 #include "Player.h"
+#include "KeyLock.h"
+#include "Lock.h"
  
  
     Door::Door(Room* first, int firstX, int firstY, Room* second, int secondX, int secondY) {
@@ -10,6 +12,8 @@
         this->second = second;
         this->secondX = secondX;
         this->secondY = secondY;
+
+        this->lock = nullptr;
         
     }
     
@@ -55,6 +59,15 @@
         if (nextX != getX(room) || nextY != getY(room)) {
             return room;
         }
+        if(getLock() != nullptr && !getLock()->isUnlocked()) {
+            if(player.hasItem(getLock()->getKeyId())) {
+                getLock()->tryKey(getLock()->getKeyId());
+            }
+            if(!getLock()->isUnlocked()) {
+                    return room;
+                }
+            }
+
         Room* otherRoom;
         if(room == first){
             otherRoom = second;
@@ -67,3 +80,10 @@
         player.placeAt(otherX, otherY);
         return otherRoom;
     }
+
+    void Door::setLock(KeyLock* lock){
+        this->lock = lock;
+    }
+    KeyLock* Door::getLock() const {
+        return lock;
+        }

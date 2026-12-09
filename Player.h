@@ -2,6 +2,7 @@
 // Its move member function takes a key and the room, and moves the player only if the space in that direction isn't a wall.
 
 #include "Inventory.h"
+#include "KeyLock.h"
 #include <iostream>
 
 #ifndef PLAYER_H
@@ -25,6 +26,7 @@ class Player {
         bool move(char direction, Room * room); 
         void printInventory();
         void placeAt(int x, int y);
+        bool hasItem(char id);
 };
 
 #endif

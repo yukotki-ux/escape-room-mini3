@@ -35,13 +35,14 @@ int main() {
     Door door(&lobby, 8, 2, &gallery, 0, 2);
     lobby.setDoor(&door);
     gallery.setDoor(&door);
-    // Item key('k', "key");
-    // room.placeItem(&key, 2,2);
+    Item key('k', "key");
+    room.placeItem(&key, 6,1);
+    KeyLock('k');
 
-    // Item potion('p', "potion");
-    // room.placeItem(&potion, 4,4);
+    Item potion('p', "potion");
+    room.placeItem(&potion, 7,2);
     Room* currentRoom = &gallery;
-    player.placeAt(1, 2);
+    player.placeAt(6, 3);
     cout << "lobby: " << door.getX(&lobby) << ", " << door.getY(&lobby) << endl;
     cout << "gallery: " << door.getX(&gallery) << ", " << door.getY(&gallery) << endl;
 

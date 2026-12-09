@@ -2,6 +2,7 @@
 #include "Room.h"
 #include "Item.h"
 #include "Inventory.h"
+#include "KeyLock.h"
 
 Player::Player() {
     // the top-left open space, which every map has
@@ -83,4 +84,8 @@ void Player::printInventory() {
 void Player::placeAt(int x, int y) {
     this->x = x;
     this->y = y;
+}
+
+bool Player::hasItem(char id) {
+    return inventory.hasItem(id);
 }
