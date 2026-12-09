@@ -62,10 +62,21 @@ int main() {
         if(input == 'q') {
             isRunning = false;
         } else {
-            player.move(input, currentRoom);
-        }
-
+            if (player.move(input, currentRoom) == false){
+                Door* currentDoor = currentRoom->getDoor();
+                    if(currentDoor != nullptr){
+                        Room* nextRoom = currentDoor->goThrough(player, currentRoom, input);
+                        if(nextRoom != currentRoom){
+                            currentRoom = nextRoom;
+                            } else {
+                                cout << "You can't go that way." << endl;
+                            }
+                        }
+                    }
+        currentRoom->draw();
+        player.printInventory();
     }
+}
     
     return 0;
 }
