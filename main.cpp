@@ -33,34 +33,39 @@ int main() {
     Room gallery(7, 5, &player);
 
     Door door(&lobby, 8, 2, &gallery, 0, 2);
+    lobby.setDoor(&door);
+    gallery.setDoor(&door);
     // Item key('k', "key");
     // room.placeItem(&key, 2,2);
 
     // Item potion('p', "potion");
     // room.placeItem(&potion, 4,4);
-    Room* currentRoom = &lobby;
+    Room* currentRoom = &gallery;
+    player.placeAt(1, 2);
     cout << "lobby: " << door.getX(&lobby) << ", " << door.getY(&lobby) << endl;
     cout << "gallery: " << door.getX(&gallery) << ", " << door.getY(&gallery) << endl;
 
-    // bool isRunning = true;
+    bool isRunning = true;
 
-    // while(isRunning) { // main game loop
+    while(isRunning) { // main game loop
+        
+        // lobby.draw();
+        // gallery.draw();
+        currentRoom->draw();
+        
+        // player.printInventory();
 
-    //     lobby.draw();
-    //     gallery.draw();
-    //     player.printInventory();
+        char input;
+        cout << endl << endl << "Please use the wasd keys to move or press q to quit: ";
+        cin >> input;
 
-    //     char input;
-    //     cout << endl << endl << "Please use the wasd keys to move or press q to quit: ";
-    //     cin >> input;
+        if(input == 'q') {
+            isRunning = false;
+        } else {
+            player.move(input, currentRoom);
+        }
 
-    //     if(input == 'q') {
-    //         isRunning = false;
-    //     } else {
-    //         player.move(input, currentRoom);
-    //     }
-
-    // }
+    }
     
     return 0;
 }

@@ -79,3 +79,8 @@ void Player::getItem(Room * r, int x, int y) {
 void Player::printInventory() {
     return inventory.printInventory();
 }
+
+void Player::placeAt(int x, int y) {
+    this->x = x;
+    this->y = y;
+}

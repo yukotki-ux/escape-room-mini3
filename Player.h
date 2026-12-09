@@ -24,6 +24,7 @@ class Player {
         int getY();
         bool move(char direction, Room * room); 
         void printInventory();
+        void placeAt(int x, int y);
 };
 
 #endif

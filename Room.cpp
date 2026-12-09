@@ -12,6 +12,7 @@ using namespace std;
 Room::Room(int x, int y, Player * player) {
 
     this->player = player;
+    this->door = nullptr;
 
     this->width = x;
     this->height = y;
@@ -48,6 +49,11 @@ Room::~Room() {
 }
 
 bool Room::canMove(int x, int y) {
+    if (door != nullptr && 
+        x == door->getX(this) &&
+        y == door->getY(this)) {
+            return false;
+        }
     if(map[y][x] != '#') {
         return true;
     } else {
@@ -60,7 +66,11 @@ void Room::draw() {
         for(int innerCounter = 0; innerCounter < width; innerCounter++) { // check if the player is on this spot
             if(this->player->getX() == innerCounter && this->player->getY() == outerCounter) {
                 cout << '@';
-            } else {
+            } else if (door != nullptr && 
+                door->getX(this) == innerCounter &&
+                door->getY(this) == outerCounter) {
+                    cout << '+';
+                } else {
                 cout << this->map[outerCounter][innerCounter];
             }
         }
@@ -72,10 +82,6 @@ void Room::placeItem(Item * i, int x, int y) {
     this->map[y][x] = i->getId();
 }
 
-void Room::placeDoor(Door * i, int x, int y) {
-    this->door = door;
-    this->map[y][x] = '+';
-}
 
 Item Room::takeItem(int x, int y) {
     Item newItem(this->map[y][x], Item::getNameFromId(this->map[y][x]));
@@ -85,4 +91,13 @@ Item Room::takeItem(int x, int y) {
 
 char Room::tileAt(int x, int y) {
     return this->map[y][x];
+}
+
+void Room::setDoor(Door* door){
+    this->door = door;
+}
+        
+
+Door* Room::getDoor() const{
+    return door;
 }

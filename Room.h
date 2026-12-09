@@ -54,6 +54,8 @@ class Room {
         void placeItem(Item * i, int x, int y);
         void placeDoor(Door * i, int x, int y);
         Item takeItem(int x, int y);
+        void setDoor(Door* door);
+        Door* getDoor() const;
 };
 
 #endif
