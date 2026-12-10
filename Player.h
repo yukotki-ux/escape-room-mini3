@@ -1,6 +1,3 @@
-//A Player class holds the player's position.
-// Its move member function takes a key and the room, and moves the player only if the space in that direction isn't a wall.
-
 #include "Inventory.h"
 #include "KeyLock.h"
 #include <iostream>

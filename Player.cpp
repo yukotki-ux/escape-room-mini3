@@ -22,16 +22,9 @@ int Player::getY() {
 
 
 
-// return true if they player moved or false if not
-// TODO: After a move, it takes anything lying on its new space and adds it to the inventory.
+
 bool Player::move(char direction, Room * room) {
-
-
-    // take in a direction, check which direciton it is, check if the player can move there in the room
-    // then if they can, change the player x and y.
-
     if(direction == 'w') {
-        // (*room).canMove(this->x, this->y - 1);
         if(room->canMove(this->x, this->y - 1)) {
             this->y -= 1;
             if(room->tileAt(this->x, this->y) != ' ') {
@@ -68,7 +61,7 @@ bool Player::move(char direction, Room * room) {
 
 
 
-    return false; // either an invalid direction or can't move there
+    return false;
 }
 
 void Player::getItem(Room * r, int x, int y) {

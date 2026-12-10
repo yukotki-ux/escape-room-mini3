@@ -41,7 +41,6 @@ Room::Room(int x, int y, Player * player) {
  
 }
 Room::~Room() {
-    // release each row, then the array of rows
     for(int outerCounter = 0; outerCounter < height; outerCounter++) {
         delete[] this->map[outerCounter];
     }
